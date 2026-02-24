@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ester Melati Manurung</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--cream:#faf9f7;--light:#f2f1ef;--border:#e4e3df;--mid:#d0cfc9;--text:#1c1c1a;--muted:#696966;--faint:#999895;--blue:#4285F4;--red:#EA4335;--yellow:#FBBC05;--green:#34A853}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;line-height:1.6}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--mid);border-radius:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 3.5rem;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;gap:5px;align-items:center}
+.g-dot{width:8px;height:8px;border-radius:50%}
+.gd1{background:var(--blue)}.gd2{background:var(--red)}.gd3{background:var(--yellow)}.gd4{background:var(--green)}
+.nav-name{margin-left:.5rem;font-size:.82rem;font-weight:600;color:var(--text)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 5rem;position:relative;overflow:hidden}
+.hero-inner{max-width:720px}
+.hero-greeting{font-family:'DM Sans',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;color:var(--text);line-height:1.35;animation:fadeUp .6s ease both}
+.hero-greeting em{font-family:'Lora',serif;font-style:italic;color:var(--text)}
+.hero-greeting .colored{font-family:'Lora',serif;font-style:italic;color:var(--blue)}
+.hero-tagline{font-size:1rem;color:var(--muted);font-weight:300;margin-top:1.5rem;line-height:1.8;max-width:520px;margin-left:auto;margin-right:auto;animation:fadeUp .6s .12s ease both}
+.hero-chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:2rem;animation:fadeUp .6s .2s ease both}
+.chip{font-size:.78rem;font-weight:500;padding:.4rem .9rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);background:var(--cream)}
+.hero-meta-row{display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;animation:fadeUp .6s .28s ease both}
+.hm-item .hm-lbl{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:.2rem}
+.hm-item .hm-val{font-size:.88rem;font-weight:500}
+.hero-cta{display:flex;gap:1rem;justify-content:center;margin-top:3rem;flex-wrap:wrap;animation:fadeUp .6s .36s ease both}
+.btn{padding:.78rem 1.8rem;border-radius:8px;font-size:.85rem;font-weight:500;text-decoration:none;display:inline-block;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-dark{background:var(--text);color:#fff}.btn-dark:hover{background:#2d2d2b;transform:translateY(-1px)}
+.btn-ghost{border:1.5px solid var(--border);color:var(--text)}.btn-ghost:hover{border-color:var(--text);transform:translateY(-1px)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);font-size:.72rem;color:var(--faint);letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.5rem;animation:fadeIn 1s .8s ease both}
+.scroll-line{width:1px;height:32px;background:var(--border)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.3}
+.blob-blue{width:420px;height:420px;background:rgba(66,133,244,.15);top:5%;right:3%;animation:float 8s ease-in-out infinite}
+.blob-green{width:280px;height:280px;background:rgba(52,168,83,.12);bottom:8%;right:18%;animation:float 11s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+section{padding:6rem 3.5rem}
+.sec-head{margin-bottom:3rem}
+.sec-label{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.sec-label-bar{width:18px;height:2px;border-radius:1px;flex-shrink:0}
+h2{font-family:'Lora',serif;font-size:clamp(1.6rem,2.3vw,2.2rem);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.sec-sub{color:var(--muted);font-size:.93rem;margin-top:.6rem;line-height:1.75;max-width:480px;font-weight:300}
+#about{background:var(--cream)}
+.about-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;gap:5rem;align-items:center}
+.photo-box{aspect-ratio:3/4;border-radius:20px;overflow:hidden;position:relative;border:1px solid var(--border)}
+.photo-box img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.photo-cap{position:absolute;bottom:0;left:0;right:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);padding:1rem;border-top:1px solid var(--border)}
+.photo-cap .pc-name{font-weight:600;font-size:.88rem}
+.photo-cap .pc-sub{font-size:.76rem;color:var(--muted);margin-top:.1rem}
+.photo-cap .pc-dots{display:flex;gap:4px;margin-top:.5rem}
+.photo-cap .pc-dots span{width:7px;height:7px;border-radius:50%}
+.about-p{font-size:1rem;line-height:1.85;color:var(--muted);font-weight:300;margin-bottom:1.2rem}
+.about-p strong{color:var(--text);font-weight:500}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2rem}
+.a-card{padding:1.1rem;border-radius:10px;border:1px solid var(--border);background:var(--white);transition:border-color .2s}
+.a-card:hover{border-color:var(--blue)}
+.a-card-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:.6rem}
+.a-card-title{font-size:.82rem;font-weight:600;margin-bottom:.2rem}
+.a-card-desc{font-size:.76rem;color:var(--muted);line-height:1.6}
+#experience{background:var(--white)}
+.section-wrap{max-width:1100px;margin:0 auto}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.exp-card{padding:1.6rem;border-radius:14px;border:1px solid var(--border);background:var(--cream);transition:border-color .2s,transform .2s}
+.exp-card:hover{border-color:var(--mid);transform:translateY(-2px)}
+.exp-card-top{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.exp-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.exp-card-title{font-weight:600;font-size:.93rem;line-height:1.3;margin-bottom:.2rem}
+.exp-card-role{font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+.exp-card-year{font-size:.72rem;color:var(--faint);margin-top:.15rem}
+.exp-card-desc{font-size:.85rem;color:var(--muted);line-height:1.72}
+#skills{background:var(--cream)}
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.sk-label{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:1.5rem}
+.sk-row{margin-bottom:1.3rem}
+.sk-info{display:flex;justify-content:space-between;margin-bottom:.5rem}
+.sk-name{font-size:.88rem;font-weight:500}
+.sk-pct{font-size:.75rem;color:var(--faint)}
+.sk-track{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.sk-fill{height:100%;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.25,.46,.45,.94)}
+.sk-fill.on{transform:scaleX(1)}
+.soft-pills{display:flex;flex-wrap:wrap;gap:.6rem}
+.sp{padding:.6rem 1rem;border-radius:8px;border:1px solid var(--border);background:var(--white);font-size:.82rem;font-weight:500;display:flex;align-items:center;gap:.5rem;transition:border-color .2s}
+.sp:hover{border-color:var(--blue)}
+.sp svg{opacity:.55;flex-shrink:0}
+#projects{background:var(--white)}
+.proj-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+.gh-link{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:500;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:.45rem 1rem;border-radius:7px;transition:all .2s}
+.gh-link:hover{border-color:var(--text);color:var(--text)}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.proj-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--white);transition:transform .22s,box-shadow .22s;display:flex;flex-direction:column}
+.proj-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.07)}
+.proj-visual{height:140px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.proj-visual-inner{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.proj-visual-label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.proj-visual-code{font-family:'Courier New',monospace;font-size:.72rem;line-height:1.6;opacity:.55;padding:.6rem .8rem;background:rgba(0,0,0,.04);border-radius:6px;text-align:left;max-width:200px}
+.proj-body{padding:1.3rem;flex:1}
+.proj-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.proj-week{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.lang-tag{font-size:.68rem;font-weight:600;padding:.2rem .6rem;border-radius:100px;border:1px solid}
+.proj-title{font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.proj-desc{font-size:.81rem;color:var(--muted);line-height:1.65;margin-bottom:.9rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.ptag{font-size:.68rem;padding:.18rem .55rem;border-radius:100px;background:var(--light);color:var(--muted);font-weight:500}
+.proj-foot{padding:.85rem 1.3rem;border-top:1px solid var(--border);background:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.proj-files-txt{font-size:.72rem;color:var(--faint)}
+.proj-gh-link{font-size:.72rem;color:var(--blue);text-decoration:none;font-weight:500}
+.proj-gh-link:hover{text-decoration:underline}
+.proj-full{grid-column:span 3}
+.proj-full .proj-visual{height:110px}
+#why{background:var(--cream)}
+.why-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.why-quote{font-family:'Lora',serif;font-size:clamp(1.3rem,1.8vw,1.75rem);font-style:italic;font-weight:400;line-height:1.7;color:var(--text);padding-left:1.5rem;border-left:3px solid var(--blue)}
+.why-quote cite{display:block;margin-top:1.1rem;font-style:normal;font-size:.78rem;font-family:'DM Sans',sans-serif;color:var(--faint);font-weight:500}
+.why-reasons{display:flex;flex-direction:column;gap:1rem}
+.why-card{display:flex;gap:1rem;padding:1.2rem;border-radius:12px;border:1px solid var(--border);background:var(--white);transition:border-color .2s}
+.why-card:hover{border-color:var(--blue)}
+.why-ico{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.why-ttl{font-size:.87rem;font-weight:600;margin-bottom:.25rem}
+.why-dsc{font-size:.8rem;color:var(--muted);line-height:1.65}
+#contact{background:var(--text);color:white}
+.ct-wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.ct-label{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.ct-left h2{color:white;margin-bottom:.8rem}
+.ct-left p{font-size:.93rem;color:rgba(255,255,255,.45);line-height:1.8;font-weight:300;max-width:360px}
+.ct-links{display:flex;flex-direction:column;gap:.7rem;margin-top:2rem}
+.ct-link{display:flex;align-items:center;gap:1rem;padding:.95rem 1.3rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);text-decoration:none;color:white;transition:background .2s,border-color .2s}
+.ct-link:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+.ct-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ct-info-lbl{font-size:.65rem;color:rgba(255,255,255,.3);font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem}
+.ct-info-val{font-size:.86rem;font-weight:500}
+.ct-note{padding:1.8rem;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.ct-note p{font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.85;font-weight:300}
+.ct-note strong{color:white;font-weight:500}
+.ct-loc{font-size:.76rem;color:rgba(255,255,255,.22);margin-top:1rem}
+footer{background:#141412;color:rgba(255,255,255,.2);text-align:center;padding:1.4rem;font-size:.74rem}
+footer span{color:rgba(255,255,255,.35);font-weight:500}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.35s}
+@media(max-width:900px){
+  nav{padding:.9rem 1.5rem}section{padding:5rem 1.5rem}
+  .about-wrap,.skills-wrap,.why-wrap,.ct-wrap{grid-template-columns:1fr;gap:2.5rem}
+  .exp-grid,.proj-grid{grid-template-columns:1fr}.proj-full{grid-column:span 1}
+  .about-cards{grid-template-columns:1fr}.nav-links{gap:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="nav-name">Ester Melati Manurung</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="blob blob-blue"></div>
+  <div class="blob blob-green"></div>
+  <div class="hero-inner">
+    <h1 class="hero-greeting">
+      Perkenalkan, saya <em>Ester Melati Manurung</em> &mdash;<br>
+      <span class="colored">Calon Google Student Ambassador 2026.</span>
+    </h1>
+    <p class="hero-tagline">Mahasiswa S1 Informatika Institut Teknologi Del yang menggabungkan kemampuan teknis dengan jiwa kepemimpinan dan komunikasi untuk memberikan dampak nyata bagi komunitas kampus.</p>
+    <div class="hero-chips">
+      <span class="chip">S1 Informatika</span>
+      <span class="chip">GSA Candidate 2026</span>
+      <span class="chip">Anggota MPM</span>
+      <span class="chip">Event Organizer</span>
+      <span class="chip">Public Speaker</span>
+    </div>
+    <div class="hero-meta-row">
+      <div class="hm-item"><div class="hm-lbl">Institusi</div><div class="hm-val">Institut Teknologi Del</div></div>
+      <div class="hm-item"><div class="hm-lbl">Angkatan</div><div class="hm-val">2024 &middot; Semester 4</div></div>
+      <div class="hm-item"><div class="hm-lbl">NIM</div><div class="hm-val">11S24046</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-dark">Lihat Pengalaman</a>
+      <a href="#projects" class="btn btn-ghost">Proyek Saya</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div><span>scroll</span></div>
+</section>
+
+<section id="about">
+  <div class="about-wrap">
+    <div class="reveal">
+      <div class="photo-box">
+        <img src="data:image/jpeg;base64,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AAAAAAAEJ5+p2+CSqkWriz3pfZjMwskEVtWWsTEsCAETEViUsRMF8uLJZUhVqxL6NE8fugoAAAAAAAAAACtiebm1e3wZtWbMcTEuxfHk2YlLFoEis1liJSwtWAETBUY2ImC+THksqCISvdy6+xx+4EzAAAAAAAAAAAA89XLi7PCknLClb0lzXxZc8azS5eCyKIxtotRYESgTBFUxLETBa8UrJEBMXO1mieL3QZAAAAAf/8QAAv/aAAwDAQACAAMAAAAh88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888885y+88888888888888888888888888vptiB888888888888888888888888/bHQGsc88888888888888888888888uv4VhB7W8888888888888888888888ZQRwQ/t28888888888888888888888ETkdzRrS8888888888888888888888ZcH1/GBG8888888888888888888888ygmTM2v08888888888888888888888N5LDseUi98888888888888888888889AgCZEw8388888888888888888888hV/GVSTeGU888888888888888888h/Pgmb0H5gIke88888888888888888vbzXthb8SqCqCF8888888888888889k0dfHxYiqy2+qM888888888888888rz7GumPAaGGW+ix888888888888888rPWpf8BgW0uemNuf88888888888888aY6u2zJUsgUFyVLX88888888888888dMvqQRVR3FKj8pN088888888888888M0gCkbO/DxpdekwX888888888888861ouds+hDv1pF3+a/88888888888885R7NF4YNlN5hp/Ke488888888888889mrTVZ95kBNJgXXDG88888888888888eNT/wC7epHfa7W3w/fPPPPPPPPPPPPOUZA1v4UoIUY08xxitfPPPPPPPPPPPPYS6cDGydAQQQ70yyfPPPPPPPPPPPPPLc5WgUSzOTXw55IOX/PPPPPP/8QAAv/aAAwDAQACAAMAAAAQ888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888857+58888888888888888888888888rCO2Ac88888888888888888888888rJVx6ZN88888888888888888888888jYHWNmOX8888888888888888888888KMXY2tJR8888888888888888888888B4CUfVQ28888888888888888888888nAaJMShb8888888888888888888888Fcp4H5WG8888888888888888888888RIP1n9Vc188888888888888888888435QV2XkN388888888888888888884p5DmKUSv8488888888888888888834tyOH4ISXLGD58888888888888888u43QD74cDX/LTC88888888888888864dqos+VBrzzftB888888888888888sDCVH/o5IH7x9xi888888888888888+PQ7xeAt7FShG1S188888888888888DBsHrBeTEavHC0qd88888888888888jr0/6L6xpjx64EsU88888888888888tvcB88ltKzvhH5bd8888888888888r8VedEPpe0vDcHA2C88888888888884sTyZIE+QH/HgfViT8888888888888uV1XG7tWtDvN/Fx9B888888888888887M9Qt7FxLT3w7t9J88888888888889KWKP37xfznfzPFOT9888888888888+92EKapW5GzVPbIr2f8APPPPPPPPPPPPOgWqS2ZQsRX8m6nmfvPPPPPP/8QANBEAAgECBAMGAwgDAQAAAAAAAQIAAxEEECExBRJRIjAyQEFhcZGxEyAjM2JygaEkUnCC/9oACAECAQE/AP8Ar+HwVatr4V6mHhda4s6kddoeF1rGzqZUpVKTcrrY+a4fgxWPO47A2HUw2Aj1V6xKqt6yrRp1UKutwZiaDUKhU6j0PUeYpUzUqKg3JiKtNAq7ASvWZ2IB0hJBlN7NEq+hmNo/a0DYdoajzHC0vWZ7eEfWYmoVW3WILm8qDUxN56XlM3QEzEoKdeoo2vp5fhi2osbbtMS16tukQty9lbxx1EQdBeEm2otMOexOJpasrf7L9PL4FbYVP5/uYj80+8Ws6CwMaozNFcpqI1UvvMN4TOKL+HTbo318vhhbD0/2CYhWDAkaaxgCohU3nL2YJhxZJxIf4/8A6Hl8P+TT/YJikLUtPTWA9ZoRABaKpZ7CAAACcRF8Ofj5egLUaf7BCLxh2jL2ikzDoLFvXLFJz0XHl6QIpoD0EQAJru0rIyucr+gmHp8tPXcy0cXWYlOSsw/nyuFwFWoVdhZbjfcxVhIuJikLAMBrCJh6TO/sN4ukIuYVnFKJV0f0YeTwuCfEAtflUesoYGhSsQvMepgWwvEEZBuPWMoKkdZXpAglRqJQpFF9zCIBkyKwsyhhMRwqi+tM8h/qYjDVcOwDjfYjY+RwC8uFp/A/3FGsI0gFgI3ijbRhrEOh+9xdfw6TdG+vkALkCUl5EReggEtpAdJbtRhpHGxiHSH7hnE05sKx6EHyGDTnxNMHrf5QRRpkBANYd48QaXzORmLUNhqo6qfIcLW+IY9EgiDsjK2R3lQdqJ4crXNocLW6D5xqFUDwH65OLgiMvKzL0Nu/4TTstSp7gfKCUj2czlWHaEXwiGJ4xAMG701A15SXOotaYqnhlpc9NmOh9dNIIZjF5cTVHvf59/gUCYWl7i/zglInmInrkcqo0BmyjJbc4j1Q6KL8pUEfOYqrT+yYLe5X1N9SRBDOJi2KPuoPf0gFpIPYQSl45fXIwxxcQ5pjKiLykKR/cr13rG5sPhpBtlxYfi0z1XvkHM6DqRkIh7UBg2yIyOZ3yG2XF10pH3I76ibVaZ/UM0I5hBtBtDDDvmYd8htlxVb0AejjvgbEGKeZVPUQxdxBtBtCIY2Zhhi7QziIvhantY9+g7C/AQiDeIOzmY2Z2zXaGYtb4esP0nv02EAvCLNEB5RmYcztmm2Ti6kdR3wNjEPMoPURdo3iieES/aI6QxjDmds12h3hlYWrVB0c99hzejTPVBBH3lM3UGA3qMYdox1jbZmHIHIsACTHbndm6kn7/wD/xAA5EQABAwIEAwYEBAQHAAAAAAABAAIDBBEFECExBhJREyAwQEGRIlJxoWGCkrEUIzJTM0JiY3CBwf/aAAgBAwEBPwD/AJfxLiGgoHGMkySjdjfT6lR8Y0LmPL4JWkbAWN0zjKhLrOp5gOuhVHXUtbEJYJQ9v3H1HmuJcdNE3+Gp3fz3C7nfIEOZ5JJJJ3KZA862T4JGbjRUdbU0czZYJCxw9iOhWE4nFiVK2VujxpI3ofMVdSylppp37MaSp5pamoklkN3PcSSqWnYxoLhqg1p2UrAWnRTQf5mrh/EDQ4jEXOtG/wCCT/w+Y4xqTHQwwA27WS5+jVRxB77nYKQgBREcgTzonbqVobIbLB6k1WGUspOpZZ31bp5fjCYvxGKP0jiHu5UbQ2AHqn8vN8TrJhtsdFI7qbKw5rh11VC0l+oXB0/PQzQ+scl/+neX4ik7TGKo9HBvsFTf4QHROp2SG7mpkTWt0CfE2S7XC4TYGsOirAA4fRcGSkVdTF6OiDv0ny+Jv58Rq3H1md+6pXsLbA3PKLqMkE32QkC5/iTrEXVWbyaFcJOtioHWJ48viAtXVQ6TP/dUcgZKNdDoraKODm1BupmFjlI8NZfoiSSSuFnWxWMn5SPL1zuetqT1mcfuhuCmG7Ameql3VW9xIb6ILCJxBXROJsCbIG4B6jy1S5rqiZzdi8lc/wDMHQKJzXMaRkW9VVSAym2w0QKjNnBYLU/xGHQu9Wjl9vK4xxJR00csELu0mLS34dmkolAfESVSTBjuQnQ7IFVMwijOup2RFwmaBArg6r54KinO7CHe/k8Z4ggwxzIxH2kpFy29rBYhj+I1tw6Tkj/ts0CuiUCiXaHoqSocHBrnaH7KonEsv4DbL1yjkkieHxvLXDYg2Kw/i2vp/hqB27PZ3usMxakxKNz4CbtsHtO4v5HiKXtcZqze9nhv6RZEq+qJ1Q2V03ZW173BUlquqj+aIO9j5B7gxjnHYAkqokdLUTSHd0hJ+pRV9UchumnVep73Cs3Z4xCP7jHN+1/IcQ1LqfCKl7TZxAaPzHInuBN3R372FS9liVG/pOz9/IcZScuHQs+ecfYHJ2hzBQTUd8ibalNqGHWz7H/SUJoybc1j+OmTHFrgRuCoJRLBFINnsDvcX8fjWpvPS04P9DS4/myfvmEE3ZX1yf8A0uTKnEYo3uJ0DmhgsDcFU1ZWSyGOZjW/EBtqQcguH5u1wejPRnL+k28fiCcz4vWG+jZOUfk0yePhvmEE3N9+Q235VFRytc48t+YtP0sqemnbK1zxoCNgANEUNlwg/mwi3yzOHj1L+0qJ33veRx9zk7bMIFAoZyUge/n53A/XRQQiFnKCT9TdHLgqS9LVs+WRp9x41S/s6ad/yxuPsM3DTI75AoId075cEyWmrGdWNd7Hxq5vNQ1TesLx9kMjsjujugUEO4MjvlwdJy4o5vzwuH3B8Z7Q9jmnYghSMMcj2fK4j2yOyO+QQ77t0Fwy/kxmk/HmHu0+PM680h6uKBycde4Mxvm7fLB5OzxOhd/vM+5t4zjytJ6BON3E/iroHROOuYQzG+bt0NlC8skY8btcD7JpBAI2I8VzeZrm9RZStLHub0JCOTt0RpfIZA5DfM7obILD3l9BSP6wsP28auYY6ypYfSVw9jkNk8WKt8AyA0QPcGVggExjnua1ouSQAFTRdjTwxfJG1vsLd/8A/8QAOBAAAQMCAgYJAwMDBQAAAAAAAQACAwQRECEFEiAxYXETIjAyM0BBUFEjcoFCkbEUUmJDU2OCkP/aAAgBAQABPwL/ANj5Z2R79/wpKuV/rbkmzSg98p1ZKeC6eX/cchVTD9Shq2vydkfdJptTIb1ISXZ4tbkV6YwVLm5HMIEEXHuM0ojZf19Fr3NzvT0GXQiTYynU5ToyMaWo1TqncfcaiXXfwTUBruUUAAWoFqotTomuUsBbuxpJdeOx3j2+qk1I+eAVPDYXTWIssrKyspQFND6jCml6OUfB3+31r7vA+MKaG+aY1RtCk2HJwyUrdV2FO/Xhafbp3XkKZvUDLMCbuTApBhZZKwTwqkbsNHu6r28fbZnasbjwTt6o2a8vJbgrPduWtMD3imucRmrJxTnH0R6W6BdezlVjqjChdaa3yPbaw2h/OGjB3lqozMZvU9THfeopVbqqRyu1ozXTxH1WRVU36RwidqyMPH22vOTQgtHdUu/C9E6C7w71VTSufJrFwUbOtdB3UUo6yzEcoFjrlMpi0Ovbcoont9VU+E5HCN2sxp4e2Vx6wQsFS2E/MIJwTmj4VlcKTetVpQhanNsqvwijhSm8DPbKw/VOEINoZf3TUGXCfkmyEg2RaVI1QPJfqHerJ5VceqMaLwPz7ZVeK7nhHWhlP0ep1vlROuxp+QtbJSO1jYLUc1nVtfinPLW9ZSSPL+qEzKQORcCE9yqnMN7n8Y0PhHn7ZU+I/njo92vTt4ZKS+pkoy1h3/law+QpbEb08t+U51lC4kFPKkdrvceOND3D7ZUeK/mhhoyo1JOjO538olNjFzdGENTr33p7P8kIhvKFmR8VUy2YeOIVGcvbKk/WfzwKGRuo3XY08EM0U5oRYinyZEncpZDI6+IVMcuR9sm8V/M4FBjiDkqXrU8f2hd0rJwTgnEBON1UeE5W2IHWchu9rn8V/wBxwjifLIGMFyn0AiotQd62fNUbh0DOS3qxG5OJRJK1V0HTno/lVej2il6jcxsMVO67LfHtchu9x44aAivNJJ8C37qZl2qbWpJyP0OzCZJrDJaycg1PyCoqfViDyM3JwyWkaYwTbsnbsWneqR3WPL2qd+pE48MLLQsYbQtNs3Eqtr4aRnWzcdzU3U0hQ6xYAc/wmOfE4tPomS3xjb007GfJVZKKeklk/tbktF1Lqim6x6zTYrS8YNI8+oItsUr7P9pmrGMybmU+WSTvOwG9U7ej0c3ot/RXHNSSySyl0jiStCODX2Lt4WkqDPpox9wQyTXJ5yVFTCIB7h1v4WnNINl+hGbgHrFUdbLSPu3MHe35UE0NdTEgZHJzT6KRhY9zTvBwshcG4TDdoPD2aSsjbkOsVJUSybzl8YhBaLrRFRza57m4c083eT8laP1XXad/oqc/TAKloIJLm2qeClY6F5afRUcRnmb8DMrSVUGxOY38lHM3w0NUiGp1XGzXi35VW4PqZnD1edhkj27imVn9wTXtcMj7FNKImaye5zySTsFNw9MInmN4cPRUs4IHHDSlMXtbI0ZjIqJnQQiNn/YrSIPRSO7IEhR1bgQHZj2HSB7g2Sm4HHRn1IRn3Sm7sH5XWl3fSY3/AC7RhuxvL2CudeQD4Gy5Nwcm4aHfaV8Z/U3+EzcMHb3rSzsofz2lMbwM9gmdrSvPHEYOQwcm4UjyypYVDJrM5YSDN60lfpGg+jeyOFEfpfnz5Ngibk4jAoYOTcI3asjD8FRAWDh6jA5vK0k69VJz7L1woT3x597bwzE/pZ2JQTsKV2tTQu+WhBHxFXG9TN957SjNphxHn6qdrKV8f6nkfsMR2DsNEP1qFnAkIblNlnwUztZ7j8k9pTm0zOfn6w3nPDFvYeuGgn/QmZ8Ov+6CqzqwvPw138J2zbbabOB8/UG80nPFm2cdBO+tK35ZhpN2rRy8kdgZo0LABrSEfhGiaP8AWC/on+j2funUszQTbdgMYDeFnLzpNhdON3E/JxZvwt2GhnWrWcQRhpl1qTm8I7DO83mnSSNNgfQfwpXzt7wHoV0l98LSp3gQvLWWJGeAxojeHkfO1TtWF3HLYHeQ7Gil6Koif8Ow04/qRM432W94IUuu1rjIASBZVrXOmYwZnVUtNJEy5tbgtIG0MY/xbicKA98edr3dxv52Cm54DbBUTtaGN3y0LTbj/U2v+jZb3m81Ua16cf8AGE639Q8/EadND0LmM1usfVaUOYHH+BicKHxT9vnaw3n5DYKi7uA7DRL9ehi4ZLSbtasm522YvEZ9wTpdZrNVpJAXSSB3eYDxKDy7exth/YLrSL2umyN8sThRn6487ObyyfcdgqLdgMDtaAk6kzfyp3a0j3fJJ2QbEH4UVaLasg/KbPEB4jDzUlUxg6rtYqR5ebnehsU5tOzn51+b3HjsFM3YDA7WjajoJnfBaU7ftHEpuww2kaePnHmzXHhslNw+MDicWmzkdo4lN2RuHm5/Bk5bTMQjtDftnYbswG8Mf2+bqfAfy2m4jbHrtnYbs0ngM83N4T/tKOyEMBt+nZtR2KE/S/Pm3C7XDgjsjEbfwnD17JuzQHKQcvOSi0j/ALjshDAdqdluzQHrvHDzknffzOyE3sDtnZGzRH634847vO57TcPTaO2dkbNKbTs847edpvbnZGzGbSMPHzbtx2XYAdudkbQNwD5p3ddy2Tg3yjdg4QG8LOXm35PcOOwcBg85bfwnDsm4HA4UvgM83L4sn3HYOAwk3IbkPIbkCjsU4tCzl5upFp389g4NwfvQxOB7Xcr4tbrEAeqAsO1//8QAKxAAAgEDAwIFBAMBAAAAAAAAAAERECExQVFhIHFAUIGRoTCxwfDR4fGQ/9oACAEBAAE/If8Aset1aEHFodhLPnFUJ+gkX5B/r7n9QXmi11/wMjaW96IlZwKwYm0Qv8KLTJT8xctTAk5ksQXc2pwmCRHQYgnY/wAvn5i570WVDeERJVzjI7UFjTQtbokfxD6eXubGbBl7SQtMLkw6g6DthSUXekxnQ8vcQhXYtpITgQeBVOBoYxZFaCdpfqXEPuvLpbyxbUWQLA1BW41Q0GzUiIm1OxJeXDGmY9G1zEgnyjjQd2QIUh2EM05nskTgepcORndgvLbZuHkllRBpkJ4rim1ccpl6BS7rBoFJGShxCvl3klkEuAw2VswxgyOg/BK1tYvEIj3MlUkuzS2NaKC1GGpCe0aBZOTU8sQ1bIYHbWn9pgKglzcKzBAiFcCkHUW8IanaUryybgpAmjS7MDNom5ISQoEtJlwQa3GnsiCyKZCvmiHs7vLGnuqL91LXEf4QxKnN1xJk9kKChPBoJm7Zf+dSYIuCZbqoQ1jyx8qI1I1z9gsggrSYux/tEBZYlWQhCIe2S4znWhHyvLeypLcAJLFuJkSWst0XdrQhK93CMwfA4FrZt6ESrfyyQSzQzQjurok7LVmIaxJdhWUhIybQCUMaKuRGn6z5Z+23EaB4JoWWKpYXv43Eirl1GWBKJgVEZbDHlfK/1m4mSYTQ5IvMRnZV7DhB5cXyhjiiSU7nwO61n0MOuRfWbPK+WGYmM0pYXtLuLBPvmotDYYuE7CJhgUp7InZQThZTqtIW7e7yr2HepmhWbib9YF6eisv+hmHro1olgTaGiKhuRuEN0O72FYUfIdkSOd1g/qunqcEGBMie/lMx+HQ6uPjSih9ra+pKRgRu7Y2QlZU2bJ20n9grE0GmL4ahDX7I1ew2x5VgWYpuATDDSa7CI6EUw5eTyWUif9EwWyHYsqaGZkR3w86z2Fq8j9xktQlwycmFBEEjX+BmfYtRfl7G1gDtm5kGQVjeEmBoEqA/Xoa30Osp+UTZb8icWUvCXI0s26QJGImRDYiWZZGki12SUImjMg4YjLnfdeos5iUlSCI6kxpKcHPivXyFsad3VCVKWIuYiVx4OSQFqJ0uGPey+mtSZ7r5Ajuh6ixRZEZGFWQ1aCd1rPcM7lPuiRHd9PQkPEez8gj/AB+AughiKhRCS7wLtZyo21l49Te76gldbP4+YfBIt2zUijQSxa6aBbDwcYr+RZJhkWBOzSO14+3UxYq3ZS/xp+PS3OGP10roJXoxK4jMWENYQjfEYIsTlCWf3nq1qjWkK3F+fHqc9G9StyErkWNCBEXEMKhMwDtIaMzkde76WLpR7D+/j4TsS/NcSBoRAhI0GFkm2D7BgjlFDPoSQxBA1cbFRqnRyJyk/HSLt9rVfJAxdJq5qR809mLCJBzXvYz6FkkstksI1yXwPIgtqmvuSy2PkOKrWUDo0pLePx41DGwlI/ex1sYV6oq6Mg3+NNHw7AyfR8IIFnIk94IiEs3A3tkgidu0cGT5/uxiDxS27q/PjeX/AHKotSibipAx12eRPZ5pHzXt6X91FpLS9bCTbBWFxzYToZ2l/wAjyIwp8e/G/dVUWMeCdGo2PoxHPA+CCexJHE9K+0FgZ0e5A+m4u4/gpxR7Mewa9B7f7v42cWwqozPuGlbGPI6JnKp+xk82+LpSV/pImPTU4SfeUTL0N3ZXrJIKRJto9VxbmTU9xZFQiDlT8axr9ExdNeDJk0OjHkTJpuGg1x/KOjohqjLJo0JaJoO0SN0P2Qy4+ziyGx87jOjzSQ9vvbxr8g7+RUVDwg2ZIfQ1GInbmGY09JsYQzAypFOIlfz4zgRmPpYoRgLpHdUbZ2aGv0uiSeseXbrxbx3PyPoY2RDdzLoM3pm7dTMulrVkg4eMJ1m1c1voYzH6Q+kxp9b7+LSV0Ekk0c39F1Y6Z6nVmQlXkkdbP4vmRkZ9RYRozCjqxjWIy0tYJ6HR0ZkPFWdqP5eMUgsJHzSK5mBozAY+hjdzPUTHR9JneHjDy79pq6ZDGjFgfUf0jp0qyKO7+M+c6da56x/SOnSrPUce68Zlcvoapj1sY/pHSh0ZxAvi2h+yY3VIypalCjpYxj+kdKwPNGanMiT8Usq3aqpnTAsNxAqujH1PodCwPNMBEh4+LVJtHohmRqOSQJ3G7SK4x1aGsxxNp6H0OhYMqkNPqffxdn6FxVWpGLuNYYDGxs0Gxuel9O7oGtIn+p8XCe73FRUsewhpRGIsUYWTAf0tSJRdug7LmgQhLRfV/8QAKxABAAICAQMDBAICAwEAAAAAAQARITEQQVFxYYGRIEBQobHB4fAw0fGQ/9oACAEBAAE/EP8A7H1ZXl7ERi9wSCA9JhaQ8Shlks8nYULZE6G4uGd28oIgj+TxgQ30MYai12YlRtzHWdJZ6Yl3M7FVZfeA/CsfyLgRwdxmfgw1YtbjOx13jXWPqwJ2p2gkL1F1dExXMcxSrkAV/ISgKw/O0Y8j16R4FuhOmqzCrWAmDDekyI2FY0RUWWIzS3E91p/Hi2/WWWF2piSlYqssTpK40jKDnUIe4jWn2ESmojiG9t/H1e4zeWBrIdtUwwAwQgsNtvcojQnjF6IpDFBNOSepsgYMH8bigK9JXPVPllwtrKIKXb1glHowIYssvE2PeEZfYQU1MKd49YKxyBPJX43I1Iw8uI7RaZM6JqNKB0HdSugXgrEzwym1QTD9puwPVKI4xHV8TSdQoAJx7zs/G2FtRLrqGuspEJkmTEdMERlewZ8bSU51ZIijQXHMkoNOSPQlVG+gkt4RLlx7UxZkyhj4v8aJdzasSg6xs+n7VIHTrKWBRTIezDHi7QoL2EfR3AoKlKayR77N4lSs0i/iEIfWrDO/MFKtdsrdkAeEVBgh9Z+M69wjt7X9QF0gf4EqghrsXcIvNYRobmG+sRgGyWbpYTAguqcLEO07Q8i6fA/jKcR0nTub7vb2YJrtLWiz+pf6BiJvbC0ibSnQFjEGHLuSiOFQrEYTvWM0JYHb8Z2S+l8MvFS2mwMRSw32G+5ctRQqZGtMNu2IsuZyXLeyFCn2h4l+oleEutBKXBv6+7PK/s7/ACfjBOyZuBWcqIovNQ/tJFZYOCIPUEVZctTZpYWGW54uQIq4M3E6OyeOkDgqC9r9fjCTD950uEnpbfaMzu1FAfqmEYaojrpkQA1lpUf0tsFr/M25ehde0zurFMoy6Xw7YGYzYmSik/jLKFAj4mChoD0iyhBDokd7hT3slRTcMQ47xmDDtAYtflMhUNsoJQK7Rwk0S+XgB8fjDjjazOnpEzDsjBAn/cS62zUBFS6gatXDDFmq7RbB1hxuwfLEQlTpmRHUWoLnbv8AUZNjZv8AFpB7QYKrLiMzfQP79IrAb37xKS6j5wYayCTaIdmNrConuZfbDGwXgGVmbwnrRKUGXBzM/JA6ZJVta/Dp+KUBWI+3nPLMlx4/zmAWyD8JbR7CLSHdRlhqZ2Pbwjb0IFUXq+yS28HExqMglwblCe1nkiKXS+z8VmoER5YSlwM+Hd6Uo6EtfvvaGiKAys4iVIUukhqWULuArOgCniyw0SpJ4mep9DvUWJ3VXtTwIxguMFegfD+JBrHJUn3ZoPATqBAcooj0Uslo7rNvj0I07PMdiPFg7EVSRxlAKvLDCNq3pZgsF7A6nEGBo0AQqzHos9JKDKqCzJLswKoI6mSzMx+FdhCMhQ9l8y/U0QLlVAG8NWmPvnPgYq1GlOlrl95HiY6+LD3j6XhC+sEZVb0b0kyST9JSuou+R1dDsRlGUeDESCFZBwobkNJAZhBhJ8O4h/0TfclCz6OTyfgs7wO6UWmC5VC+h6cHDFCXWgpiCgDmg/j1HZNb9XuPSOwSM5EMZUwwNbLuEjH15srAyyj0gbVCV9IJWjSNMc7NlLJBEEfwFM9S+TE6QOZ0ky2EHU3QUELjhb92xllloVEEpyMAA8T1e5d/R1jA+jqes9YT8n4Akt1nocplAcwR0YFs1CC51BBrgTEn0lPtwAu3X6sBlykkz/wrRDSMg9fyD8ADC068YE3TgZgUTUyqYajyTYwZuO65/cQcrMBhDCccGEMC/K8PFSoQ3fKwRw1Mk6ns5+/BfpDdzUyF4DMdJdCwQeKr3zBxjd/DWlVI98JqlETRIFHTn3S4w5dFTCHi4JtWVM6j9rH78MgDXXQRMzZAvhEaPMyGUPiLBKG5R5TaEjqnlIrb0mUdRBmmr25keHMdJ0ixNthqf7iR/wBPvygpL1DZcBDwhwQLjeGZyKCXNQxDLbJ/Qgvd8UT/ANsUY8HCQne8LLqEOJeu4/g+/bpH67/txczcMpgqDEYGZkuLVo7gR3LP8Vz9eJ/g0UF5ypXCDMKAh6ojtwZMME2qGPZuAQ2IJ98vaFwGW07M2mBMQiZlU6hFgOCNCJ0YpsfBKR6/BxviSoxdOQe7KEno3RQaIYlVEGW9aEodjxIvbMPYVpXRxzY4gYBb0vcV96gtIT6EVhn5BvisR0/QYKRgKeFRumLOY5WDMXoTkqgAa/WrMvJE4WZF/vcHYG0MK5hlFMIFUNO+GOuMH+FKxFCZtMx6cai4suFu9K8Nf2+9vQ0Af5/qMvPBeRiOOuC1lTBmsWWLTFmRaB+NCwCHbvZUeGMoaYej6yEmLachn3yRbujH7Wz3FxWCCgiTheO9v73Tvcv0Sio8WinSeqp/ES81LoHA49YsuIC7MAFvK+REGF0xuMYxkO4/LO3Ik7npEjx5Xda1DjC5VaWW3MV6H2EIZkj1CMdEr9D70v8ASe/7nSO5hxJv6Kanr9P6g8VwCO5UXBvq2fuQehqPbUdxcReHGrOz1EGnAkqDNOCN15sd0YZH7U16UX9Sgc3QpXuyiZngswSrdv8Aq/vVY3g9qCKLnjadHvcwBH74MsJNeCZgijBUsl4qOxlz3GLFL4furIMzOkyyf0biualupHoWQNRaJmPW3Mu/FD3TIwmUBierw+9Bl6+ahZjwdrKxLYqc6j+pviLB6nDuakUzBirYLvGLGHFEBJQYrZiII7zB4/8AC+D94H+M4iiQacwbJszKSxBsu6kVs0I7ZUHXtPcHBt6me5LnF4DjSLPCk6YY7eVpGGW3S/J93bu5/Cos8mIrWYh2/udzLAep/MK8DxpLqWHP2/lGr4D6Bh4Xi7fRElvD7hX3Yv8A1bhzzsjMVY2qpVFvc/mbvCpWI6gwwTBu+PiLCHFxYevDwWfo3h+iq/L7s/8AaK4MMsXDGZHbLsv1P5gxcYI8a1DiDQO6spdQ+h3MxnXjSLCUN8PB6f75B+7b/OYS/B5uoTEDQSiSwIuK4OYnC0yWZTXli19hZ9KhlrheFTEgzHjogvltGegV8H7wBqAHoKJGErhUYxE/jmEqaEqmMS2bQwqXVVFtbxfBHqYIMviPHadJ142iHRC/D956mNCcHjASwqV8cxMS1GVHhbht9iP1RjpjNeP9Y74OZ4hfvH/odYxIlnBpDc6PhgAQyykjGLw39iPF/TXHIQh3xvLZ3fyD7xX3UrlSpUzqRRsfE2EKKYxjFuPM/rL+nSMYxZ46E2hDMubP7+79XV8ERVhxcyl6nWYvuEaHOYiMuwi8KLMxY8nj6L40nXnabk0TZxrBQJshHaM9z7pydi+SJCCCBFbhsmJiMpJQ7FD5m+Y8OO5vOnxLPp1nWPG02Jqm7jCBcVvqHxj7vWIM9mEEU2Q0lQQcZ52soIipyrTFhp3O5TTZEF8R9q9fo0huMXhvHAi4rxDG8IfC+7NLt/O4DDMoYbI8EcUyJRYxcVjEilB9oyy+sv6NOFjOsFR0O4SRZlzcDFYKW/8AL7sjuv8AcmnGEeYJaOFB9Ms6EesXGZewWIKE3IktH6GMYwgCE0JkEuE0dEe8AagAPQ/5f//Z" alt="Ester Melati Manurung">
+        <div class="photo-cap">
+          <div class="pc-name">Ester Melati Manurung</div>
+          <div class="pc-sub">S1 Informatika &middot; IT Del &middot; 2024</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="reveal">
+        <div class="sec-label"><span class="sec-label-bar" style="background:var(--blue)"></span>Tentang Saya</div>
+        <h2 style="margin-bottom:1.5rem">Mahasiswa Informatika dengan jiwa kepemimpinan dan komunikasi.</h2>
+        <p class="about-p">Saya <strong>Ester Melati Manurung</strong>, mahasiswa S1 Informatika semester 4 di Institut Teknologi Del. Selain aktif dalam bidang akademik, saya juga terlibat dalam berbagai kegiatan organisasi dan kepanitiaan yang membentuk kemampuan kepemimpinan dan komunikasi saya.</p>
+        <p class="about-p">Bagi saya, teknologi paling bermakna ketika disampaikan dengan cara yang <strong>mudah dipahami dan memberikan manfaat nyata</strong>. Itulah visi yang ingin saya wujudkan sebagai Google Student Ambassador.</p>
+      </div>
+      <div class="about-cards">
+        <div class="a-card reveal d1">
+          <div class="a-card-icon" style="background:rgba(66,133,244,.08)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <div class="a-card-title">Berorientasi Dampak</div>
+          <div class="a-card-desc">Setiap peran yang saya ambil bertujuan memberi manfaat nyata bagi komunitas.</div>
+        </div>
+        <div class="a-card reveal d2">
+          <div class="a-card-icon" style="background:rgba(234,67,53,.08)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="a-card-title">People Person</div>
+          <div class="a-card-desc">Suka berbaur, mudah akrab, dan percaya kolaborasi lebih kuat dari kerja sendiri.</div>
+        </div>
+        <div class="a-card reveal d3">
+          <div class="a-card-icon" style="background:rgba(251,188,5,.1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+          <div class="a-card-title">Komunikator</div>
+          <div class="a-card-desc">Public speaking adalah salah satu hal yang paling saya nikmati dan terus asah.</div>
+        </div>
+        <div class="a-card reveal d4">
+          <div class="a-card-icon" style="background:rgba(52,168,83,.08)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div class="a-card-title">Terus Berkembang</div>
+          <div class="a-card-desc">Teknologi berkembang cepat &mdash; saya selalu berusaha untuk tidak tertinggal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label"><span class="sec-label-bar" style="background:var(--red)"></span>Pengalaman</div>
+      <h2>Rekam Jejak Organisasi &amp; Kepanitiaan</h2>
+      <p class="sec-sub">Aktif terlibat sejak awal kuliah dalam berbagai kegiatan kampus yang membentuk kepemimpinan dan kepekaan sosial.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card reveal">
+        <div class="exp-card-top">
+          <div class="exp-ico" style="background:rgba(66,133,244,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div><div class="exp-card-title">Majelis Permusyawaratan Mahasiswa (MPM)</div><div class="exp-card-role" style="color:var(--blue)">Anggota Aktif</div><div class="exp-card-year">2026 &mdash; Sekarang</div></div>
+        </div>
+        <div class="exp-card-desc">Berperan dalam lembaga legislatif tertinggi mahasiswa IT Del. Terlibat dalam pengawasan kebijakan organisasi kemahasiswaan, penyusunan regulasi, dan menjadi representasi aspirasi mahasiswa secara kolektif.</div>
+      </div>
+      <div class="exp-card reveal d1">
+        <div class="exp-card-top">
+          <div class="exp-ico" style="background:rgba(234,67,53,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <div><div class="exp-card-title">Program Cinta Almamater (PCA) &mdash; Ospek</div><div class="exp-card-role" style="color:var(--red)">Panitia Pelaksana</div><div class="exp-card-year">2025</div></div>
+        </div>
+        <div class="exp-card-desc">Menyelenggarakan orientasi mahasiswa baru sebagai momen pertama mereka mengenal kampus. Mengelola koordinasi sesi, manajemen peserta, dan memastikan seluruh rangkaian kegiatan berjalan dengan lancar.</div>
+      </div>
+      <div class="exp-card reveal d2">
+        <div class="exp-card-top">
+          <div class="exp-ico" style="background:rgba(251,188,5,.12)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8860b" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <div><div class="exp-card-title">Dies Natalis IT Del</div><div class="exp-card-role" style="color:#b8860b">Panitia Event Tahunan</div><div class="exp-card-year">2025</div></div>
+        </div>
+        <div class="exp-card-desc">Terlibat dalam perayaan ulang tahun kampus yang mencakup berbagai rangkaian acara berskala institusional. Mengelola koordinasi antar divisi dan memastikan seluruh kegiatan berjalan sesuai rencana.</div>
+      </div>
+      <div class="exp-card reveal d3">
+        <div class="exp-card-top">
+          <div class="exp-ico" style="background:rgba(52,168,83,.1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+          <div><div class="exp-card-title">Pengukuhan Mahasiswa Baru &amp; Wisuda</div><div class="exp-card-role" style="color:var(--green)">Panitia Upacara Akademik</div><div class="exp-card-year">2025</div></div>
+        </div>
+        <div class="exp-card-desc">Berpartisipasi dalam dua momen akademik paling bermakna di kampus. Event yang menuntut presisi tinggi, pemahaman protokoler, dan kepekaan terhadap pengalaman peserta dan keluarga mereka.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label"><span class="sec-label-bar" style="background:var(--yellow)"></span>Keahlian</div>
+      <h2>Kemampuan Teknis &amp; Non-Teknis</h2>
+    </div>
+    <div class="skills-wrap">
+      <div class="reveal">
+        <div class="sk-label">Teknis</div>
+        <div class="sk-row"><div class="sk-info"><span class="sk-name">Java &amp; Object-Oriented Programming</span><span class="sk-pct">75%</span></div><div class="sk-track"><div class="sk-fill" style="background:var(--blue)"></div></div></div>
+        <div class="sk-row"><div class="sk-info"><span class="sk-name">Data Structures &amp; Algorithms</span><span class="sk-pct">72%</span></div><div class="sk-track"><div class="sk-fill" style="background:var(--green)"></div></div></div>
+        <div class="sk-row"><div class="sk-info"><span class="sk-name">Web Development (HTML/CSS)</span><span class="sk-pct">70%</span></div><div class="sk-track"><div class="sk-fill" style="background:var(--red)"></div></div></div>
+        <div class="sk-row"><div class="sk-info"><span class="sk-name">Google Workspace</span><span class="sk-pct">90%</span></div><div class="sk-track"><div class="sk-fill" style="background:var(--yellow)"></div></div></div>
+        <div class="sk-row"><div class="sk-info"><span class="sk-name">Microsoft Office Suite</span><span class="sk-pct">85%</span></div><div class="sk-track"><div class="sk-fill" style="background:var(--blue)"></div></div></div>
+        <div class="sk-row"><div class="sk-info"><span class="sk-name">Maven &amp; Spring Boot</span><span class="sk-pct">60%</span></div><div class="sk-track"><div class="sk-fill" style="background:var(--green)"></div></div></div>
+      </div>
+      <div class="reveal d2">
+        <div class="sk-label">Non-Teknis</div>
+        <div class="soft-pills">
+          <div class="sp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Public Speaking</div>
+          <div class="sp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Networking</div>
+          <div class="sp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Event Management</div>
+          <div class="sp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Komunikasi</div>
+          <div class="sp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Manajemen Waktu</div>
+          <div class="sp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Problem Solving</div>
+          <div class="sp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Adaptabilitas</div>
+          <div class="sp"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Teamwork</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-wrap">
+    <div class="proj-intro">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <div class="sec-label"><span class="sec-label-bar" style="background:var(--green)"></span>Proyek</div>
+        <h2>Tugas &amp; Proyek Kuliah</h2>
+        <p class="sec-sub">Algoritma, struktur data, dan OOP dalam kode yang nyata.</p>
+      </div>
+      <a href="https://github.com/estermelatii" target="_blank" rel="noopener noreferrer" class="gh-link reveal">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub Profile
+      </a>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-visual" style="background:rgba(66,133,244,.06)">
+          <div class="proj-visual-inner">
+            <div class="proj-visual-label" style="color:var(--blue)">Matrix Operations</div>
+            <div class="proj-visual-code" style="color:var(--blue)">Matrix A = new Matrix(3,3);<br>A.add(B);<br>A.multiply(C);</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-week">Algoritma &amp; Struktur Data</span><span class="lang-tag" style="border-color:rgba(66,133,244,.3);color:var(--blue)">Java</span></div>
+          <div class="proj-title">Matrix Operations</div>
+          <div class="proj-desc">Implementasi kelas Matrix untuk operasi penjumlahan, pengurangan, dan perkalian matriks menggunakan OOP dengan enkapsulasi dan validasi dimensi.</div>
+          <div class="proj-tags"><span class="ptag">Matrix</span><span class="ptag">OOP</span><span class="ptag">Array 2D</span></div>
+        </div>
+        <div class="proj-foot"><span class="proj-files-txt">Matrix.java &middot; MatrixApp.java</span></div>
+      </div>
+      <div class="proj-card reveal d1">
+        <div class="proj-visual" style="background:rgba(234,67,53,.05)">
+          <div class="proj-visual-inner">
+            <div class="proj-visual-label" style="color:var(--red)">Linked List</div>
+            <div class="proj-visual-code" style="color:var(--red)">head &rarr; [1] &rarr; [2] &rarr; [3]<br>tail &larr; [3] &larr; [2] &larr; [1]</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-week">Algoritma &amp; Struktur Data</span><span class="lang-tag" style="border-color:rgba(234,67,53,.3);color:var(--red)">Java &middot; Maven</span></div>
+          <div class="proj-title">Linked List &amp; Double Linked List</div>
+          <div class="proj-desc">Implementasi LinkedList dan DoubleLinkedList dari nol, mencakup operasi insert, delete, search, dan traversal dengan manajemen pointer Node.</div>
+          <div class="proj-tags"><span class="ptag">LinkedList</span><span class="ptag">Pointer</span><span class="ptag">Maven</span></div>
+        </div>
+        <div class="proj-foot"><span class="proj-files-txt">LinkedList.java &middot; DoubleLinkedList.java</span></div>
+      </div>
+      <div class="proj-card reveal d2">
+        <div class="proj-visual" style="background:rgba(52,168,83,.05)">
+          <div class="proj-visual-inner">
+            <div class="proj-visual-label" style="color:var(--green)">Stack &amp; Queue</div>
+            <div class="proj-visual-code" style="color:var(--green)">Stack: push() / pop()<br>Queue: enqueue() / dequeue()<br>LIFO &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FIFO</div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-week">Algoritma &amp; Struktur Data</span><span class="lang-tag" style="border-color:rgba(52,168,83,.3);color:var(--green)">Java &middot; Maven</span></div>
+          <div class="proj-title">Stack &amp; Queue</div>
+          <div class="proj-desc">Implementasi Stack (LIFO) dan Queue (FIFO) dengan Node. Dilengkapi Checkstyle dan JaCoCo untuk code quality dan coverage reporting.</div>
+          <div class="proj-tags"><span class="ptag">Stack</span><span class="ptag">Queue</span><span class="ptag">Checkstyle</span><span class="ptag">JaCoCo</span></div>
+        </div>
+        <div class="proj-foot"><span class="proj-files-txt">Stack.java &middot; Queue.java &middot; AppTest.java</span></div>
+      </div>
+      <div class="proj-card proj-full reveal d3">
+        <div class="proj-visual" style="background:linear-gradient(135deg,rgba(251,188,5,.08),rgba(66,133,244,.06))">
+          <div class="proj-visual-inner" style="flex-direction:row;gap:2rem">
+            <div style="text-align:center">
+              <div class="proj-visual-label" style="color:#a07800;margin-bottom:.4rem">Spring Boot App</div>
+              <div class="proj-visual-code" style="color:#a07800">@SpringBootApplication<br>public class App {<br>&nbsp;&nbsp;// PBO Project<br>}</div>
+            </div>
+            <div style="text-align:center">
+              <div class="proj-visual-label" style="color:var(--blue);margin-bottom:.4rem">Tech Stack</div>
+              <div style="font-size:.72rem;color:var(--blue);opacity:.7;line-height:1.8">Java 77.1%<br>HTML 22.9%<br>Maven Build<br>JaCoCo Tests</div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><span class="proj-week">Pemrograman Berorientasi Objek</span><span class="lang-tag" style="border-color:rgba(251,188,5,.4);color:#a07800">Java &middot; Spring Boot</span></div>
+          <div class="proj-title">Spring Boot Web Application &mdash; PBO Project</div>
+          <div class="proj-desc">Aplikasi web berbasis Java Spring Boot yang menerapkan prinsip OOP (encapsulation, inheritance, polymorphism) dalam konteks web app nyata, dilengkapi Maven dan automated testing dengan JaCoCo.</div>
+          <div class="proj-tags"><span class="ptag">Spring Boot</span><span class="ptag">Java</span><span class="ptag">Maven</span><span class="ptag">JaCoCo</span><span class="ptag">HTML</span><span class="ptag">OOP</span></div>
+        </div>
+        <div class="proj-foot">
+          <span class="proj-files-txt">Java 77.1% &middot; HTML 22.9% &middot; 16 commits</span>
+          <a href="https://github.com/estermelatii/ifs24046-pbo-proyek" target="_blank" rel="noopener noreferrer" class="proj-gh-link">Lihat di GitHub &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <div class="ct-wrap">
+    <div class="ct-left">
+      <div class="reveal">
+        <div class="ct-label"><span style="width:18px;height:2px;background:rgba(255,255,255,.2);border-radius:1px;display:inline-block"></span>Kontak</div>
+        <h2>Mari terhubung.</h2>
+        <p>Terbuka untuk diskusi, kolaborasi, atau sekadar berkenalan.</p>
+      </div>
+      <div class="ct-links reveal d1">
+        <a href="mailto:manurungester477@gmail.com" class="ct-link">
+          <div class="ct-ico" style="background:rgba(66,133,244,.2)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="ct-info-lbl">Email</div><div class="ct-info-val">manurungester477@gmail.com</div></div>
+        </a>
+        <a href="https://github.com/estermelatii" target="_blank" rel="noopener noreferrer" class="ct-link">
+          <div class="ct-ico" style="background:rgba(255,255,255,.08)"><svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></div>
+          <div><div class="ct-info-lbl">GitHub</div><div class="ct-info-val">github.com/estermelatii</div></div>
+        </a>
+        <a href="https://linkedin.com/in/estermelatimanurung" target="_blank" rel="noopener noreferrer" class="ct-link">
+          <div class="ct-ico" style="background:rgba(10,102,194,.25)"><svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+          <div><div class="ct-info-lbl">LinkedIn</div><div class="ct-info-val">Ester Melati Manurung</div></div>
+        </a>
+        <a href="https://instagram.com/estermelatii" target="_blank" rel="noopener noreferrer" class="ct-link">
+          <div class="ct-ico" style="background:rgba(225,48,108,.2)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div><div class="ct-info-lbl">Instagram</div><div class="ct-info-val">@estermelatii</div></div>
+        </a>
+      </div>
+    </div>
+    <div class="ct-note reveal d2">
+      <p>Sebagai calon <strong>Google Student Ambassador 2026</strong>, saya berkomitmen untuk aktif mempromosikan produk dan teknologi Google di lingkungan Institut Teknologi Del.</p><br>
+      <p>Dengan pengalaman organisasi yang solid, kemampuan komunikasi yang terasah, dan semangat yang tulus untuk belajar dan berbagi, saya yakin dapat menjadi <strong>ambassador yang benar-benar berdampak</strong>.</p>
+      <p class="ct-loc">Institut Teknologi Del &middot; Laguboti, Toba Samosir &middot; Sumatera Utara</p>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; 2026 <span>Ester Melati Manurung</span> &middot; Google Student Ambassador Candidate 2026 &middot; Institut Teknologi Del</footer>
+
+<script>
+  const all = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.1 });
+  all.forEach(el => obs.observe(el));
+
+  const fills = document.querySelectorAll('.sk-fill');
+  const widths = [.75, .72, .70, .90, .85, .60];
+  const skObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = [...fills].indexOf(e.target);
+        if (idx >= 0) e.target.style.width = (widths[idx] * 100) + '%';
+        e.target.classList.add('on');
+      }
+    });
+  }, { threshold: 0.4 });
+  fills.forEach(f => skObs.observe(f));
+</script>
+</body>
+</html>
